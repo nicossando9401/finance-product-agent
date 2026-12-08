@@ -1,0 +1,479 @@
+# Sample intake requests (fictional company, fictional numbers).
+# request_text is what the requester typed. The fields under it are what the
+# intake agent pulls out of that text (Claude mode) or what the form captured.
+#
+# type: implementation (new system) | integration | automation | enhancement | reporting
+
+- id: FIN-101
+  title: Intake-to-procure platform (Zip)
+  requested_by: Director, Procurement
+  department: Procurement
+  sponsor: VP, Finance
+  submitted: 2026-10-02
+  request_text: >
+    Purchase requests come in through email, Slack and spreadsheets. Approvals happen in
+    inboxes, so we can't prove who approved what, POs get created after the invoice shows
+    up, and Legal and Security reviews are missed. We want one intake front door with
+    approval workflows that create the vendor and PO in NetSuite.
+  type: implementation
+  new_system: Zip
+  systems: [Zip, NetSuite, Okta, Slack]
+  integrations:
+    - [Zip, NetSuite, "vendors, POs and approvals"]
+    - [Zip, Okta, "SSO and user provisioning"]
+    - [Zip, Slack, "approval notifications"]
+  teams_affected: [Procurement, Accounts Payable, Legal, Security, IT, FP&A]
+  users_affected: 400
+  manual_hours_per_month: 320
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: Purchase approvals by email; PO not enforced before invoice
+  deadline: null
+  deadline_reason: null
+  objectives: [spend, scale]
+  data_migration: true
+  confidence: medium
+  depends_on: []
+
+- id: FIN-102
+  title: Corporate card and expense implementation (Brex)
+  requested_by: Controller
+  department: Accounting
+  sponsor: CFO
+  submitted: 2026-09-18
+  request_text: >
+    Our legacy expense tool contract ends July 31. Employees wait 3-4 weeks for
+    reimbursement, receipts are chased by hand at month end, and there is no real-time view
+    of card spend. Replace it with a corporate card and expense platform that syncs to NetSuite.
+  type: implementation
+  new_system: Brex
+  systems: [Brex, NetSuite, Workday, Okta]
+  integrations:
+    - [Brex, NetSuite, "card transactions, expense reports, GL coding"]
+    - [Brex, Workday, "employees, managers, departments"]
+    - [Brex, Okta, "SSO"]
+  teams_affected: [Accounting, Accounts Payable, FP&A, People, All employees]
+  users_affected: 900
+  manual_hours_per_month: 160
+  hard_savings_usd: 45000
+  sox_relevant: true
+  audit_finding: false
+  control_gap: Expense policy enforced manually after the fact
+  deadline: 2027-07-31
+  deadline_reason: Legacy expense tool contract ends
+  objectives: [spend, scale]
+  data_migration: true
+  confidence: high
+  depends_on: []
+
+- id: FIN-103
+  title: Chart of Accounts redesign for international expansion
+  requested_by: Chief Accounting Officer
+  department: Accounting
+  sponsor: CFO
+  submitted: 2026-09-05
+  request_text: >
+    Each entity maps accounts and departments differently, so consolidation needs manual
+    reclasses every month. We are opening five more countries next year and the current
+    structure will not scale. Redesign the COA and segments in NetSuite before the new entities open on May 1.
+  type: enhancement
+  new_system: null
+  systems: [NetSuite]
+  integrations: []
+  teams_affected: [Accounting, FP&A, Tax, Finance Systems]
+  users_affected: 80
+  manual_hours_per_month: 90
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: Inconsistent account and department mapping across entities
+  deadline: 2027-04-30
+  deadline_reason: New entities open May 1
+  objectives: [global, close]
+  data_migration: true
+  confidence: high
+  depends_on: []
+
+- id: FIN-104
+  title: AP invoice auto-approval (3-way match)
+  requested_by: Manager, Accounts Payable
+  department: Accounts Payable
+  sponsor: Controller
+  submitted: 2026-11-03
+  request_text: >
+    AP touches every invoice even though most match the PO exactly. We spend about 220
+    hours a month matching invoices to POs and receipts. Auto-approve clean matches and
+    route exceptions with a reason.
+  type: automation
+  work_item: invoice
+  new_system: null
+  systems: [NetSuite, AP inbox]
+  integrations:
+    - [AP inbox, NetSuite, "invoice fields into vendor bills"]
+  teams_affected: [Accounts Payable, Procurement]
+  users_affected: 25
+  manual_hours_per_month: 220
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [scale, ai, close]
+  data_migration: false
+  confidence: high
+  depends_on: []
+
+- id: FIN-105
+  title: Invoice capture (OCR) for the AP inbox
+  requested_by: Senior Analyst, Procurement Operations
+  department: Procurement
+  sponsor: Director, Procurement
+  submitted: 2026-11-20
+  request_text: >
+    Vendors email PDF invoices to the AP inbox and someone keys them into NetSuite. Can we
+    add OCR so invoices are read automatically and matched to the PO?
+  type: automation
+  work_item: invoice
+  new_system: null
+  systems: [NetSuite, AP inbox]
+  integrations:
+    - [AP inbox, NetSuite, "invoice data entry"]
+  teams_affected: [Accounts Payable, Procurement]
+  users_affected: 25
+  manual_hours_per_month: 120
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [scale, ai]
+  data_migration: false
+  confidence: medium
+  depends_on: []
+
+- id: FIN-106
+  title: AI expense audit and policy checks
+  requested_by: Manager, Internal Audit
+  department: Internal Audit
+  sponsor: Controller
+  submitted: 2026-11-10
+  request_text: >
+    We spot-check about 5% of expense reports by hand and find duplicates, split purchases
+    and personal spend late. Check every expense line against policy and only send risky
+    ones to reviewers.
+  type: automation
+  work_item: expense line
+  new_system: null
+  systems: [Brex, NetSuite]
+  integrations:
+    - [Brex, NetSuite, "flagged expenses and audit results"]
+  teams_affected: [Accounting, Internal Audit]
+  users_affected: 900
+  manual_hours_per_month: 140
+  hard_savings_usd: 30000
+  sox_relevant: true
+  audit_finding: true
+  control_gap: Only 5% of expense reports are reviewed
+  deadline: null
+  deadline_reason: null
+  objectives: [spend, ai]
+  data_migration: false
+  confidence: medium
+  depends_on: [FIN-102]
+
+- id: FIN-107
+  title: Procurement help assistant in Slack (MCP)
+  requested_by: Director, Procurement
+  department: Procurement
+  sponsor: VP, Finance
+  submitted: 2026-11-25
+  request_text: >
+    Procurement answers the same "how do I buy X" questions all day and half of requests
+    arrive incomplete. An assistant in Slack that knows the policy and supplier status and
+    pre-fills the request would save us a lot of back and forth.
+  type: automation
+  work_item: employee question
+  new_system: null
+  systems: [Zip, Slack, Claude]
+  integrations:
+    - [Claude, Zip, "supplier status and draft requests (MCP)"]
+    - [Claude, Slack, "employee questions"]
+  teams_affected: [Procurement, All employees]
+  users_affected: 400
+  manual_hours_per_month: 60
+  hard_savings_usd: 0
+  sox_relevant: false
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [ai, spend]
+  data_migration: false
+  confidence: low
+  depends_on: [FIN-101]
+
+- id: FIN-108
+  title: Global payroll to NetSuite integration (new entities)
+  requested_by: Manager, Payroll Accounting
+  department: Accounting
+  sponsor: Controller
+  submitted: 2026-10-14
+  request_text: >
+    Payroll journals for our international entities are built by hand from provider
+    reports, about 90 hours a month, and they break whenever department names differ. With
+    five new countries coming, automate the payroll journal into NetSuite.
+  type: integration
+  new_system: null
+  systems: [Global payroll provider, NetSuite]
+  integrations:
+    - [Global payroll provider, NetSuite, "payroll journals by entity and department"]
+  teams_affected: [Accounting, People, Finance Systems]
+  users_affected: 15
+  manual_hours_per_month: 90
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: Manual journal entries from provider reports
+  deadline: null
+  deadline_reason: null
+  objectives: [global, close, scale]
+  data_migration: false
+  confidence: high
+  depends_on: [FIN-103]
+
+- id: FIN-109
+  title: Supplier onboarding with bank validation and sanctions screening
+  requested_by: Manager, Accounts Payable
+  department: Accounts Payable
+  sponsor: Controller
+  submitted: 2026-10-21
+  request_text: >
+    Vendor bank details arrive by email and are typed into NetSuite. Last quarter audit
+    flagged this as a payment fraud risk. We need a self-service onboarding form with bank
+    validation by country, a callback step, and sanctions screening before a vendor is active.
+  type: enhancement
+  new_system: null
+  systems: [Vendor portal, NetSuite, Sanctions screening service]
+  integrations:
+    - [Vendor portal, NetSuite, "vendor records and bank details"]
+    - [Vendor portal, Sanctions screening service, "screening results"]
+  teams_affected: [Accounts Payable, Procurement, Treasury, Legal]
+  users_affected: 30
+  manual_hours_per_month: 70
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: true
+  control_gap: Bank details collected by email with no verification
+  deadline: 2027-09-30
+  deadline_reason: Audit remediation due date
+  objectives: [spend, global]
+  data_migration: true
+  confidence: high
+  depends_on: []
+
+- id: FIN-110
+  title: Bank reconciliation automation
+  requested_by: Senior Manager, Accounting
+  department: Accounting
+  sponsor: Controller
+  submitted: 2026-10-30
+  request_text: >
+    We reconcile 40 bank accounts in spreadsheets every month. Auto-match bank feed lines
+    to NetSuite and only work the exceptions.
+  type: automation
+  work_item: bank statement line
+  new_system: null
+  systems: [NetSuite, Bank feeds]
+  integrations:
+    - [Bank feeds, NetSuite, "daily statement lines"]
+  teams_affected: [Accounting, Treasury]
+  users_affected: 10
+  manual_hours_per_month: 150
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [close, scale]
+  data_migration: false
+  confidence: high
+  depends_on: []
+
+- id: FIN-111
+  title: Close management tool implementation
+  requested_by: Controller
+  department: Accounting
+  sponsor: CFO
+  submitted: 2026-09-28
+  request_text: >
+    Our close checklist is a shared spreadsheet with 300 tasks. Reviews and sign-offs are
+    tracked by hand and auditors ask for evidence every quarter. Implement a close
+    management tool with task tracking, sign-offs and reconciliation evidence.
+  type: implementation
+  new_system: Close management tool
+  systems: [Close management tool, NetSuite, Okta]
+  integrations:
+    - [Close management tool, NetSuite, "trial balance and reconciliations"]
+    - [Close management tool, Okta, "SSO"]
+  teams_affected: [Accounting, FP&A, Tax]
+  users_affected: 45
+  manual_hours_per_month: 100
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: Close sign-offs tracked in a spreadsheet
+  deadline: null
+  deadline_reason: null
+  objectives: [close]
+  data_migration: true
+  confidence: medium
+  depends_on: []
+
+- id: FIN-112
+  title: SOX user access review automation
+  requested_by: Manager, SOX Compliance
+  department: Compliance
+  sponsor: Chief Accounting Officer
+  submitted: 2026-11-12
+  request_text: >
+    Quarterly user access reviews for NetSuite, Zip and Brex are pulled by hand, sent by
+    email and chased for weeks. Last audit noted late reviews. Automate the extracts,
+    reviewer routing and evidence.
+  type: automation
+  work_item: user access record
+  new_system: null
+  systems: [Okta, NetSuite, Zip, Brex]
+  integrations:
+    - [NetSuite, Okta, "user and role extracts"]
+  teams_affected: [Compliance, IT, Finance Systems, Accounting]
+  users_affected: 60
+  manual_hours_per_month: 45
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: true
+  control_gap: Late access reviews noted by auditors
+  deadline: 2027-04-30
+  deadline_reason: Next quarterly access review must be on time
+  objectives: [close, scale]
+  data_migration: false
+  confidence: high
+  depends_on: []
+
+- id: FIN-113
+  title: Executive spend dashboard
+  requested_by: Director, FP&A
+  department: FP&A
+  sponsor: VP, Finance
+  submitted: 2026-11-18
+  request_text: >
+    Execs ask FP&A for spend by vendor and department every week and we build it by hand.
+    A self-service dashboard would free up analyst time.
+  type: reporting
+  new_system: null
+  systems: [Looker, NetSuite]
+  integrations:
+    - [NetSuite, Looker, "spend by vendor, department and month"]
+  teams_affected: [FP&A]
+  users_affected: 20
+  manual_hours_per_month: 30
+  hard_savings_usd: 0
+  sox_relevant: false
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [spend]
+  data_migration: false
+  confidence: high
+  depends_on: []
+
+- id: FIN-114
+  title: Deal desk approval automation
+  requested_by: Manager, Deal Desk
+  department: Sales Operations
+  sponsor: VP, Finance
+  submitted: 2026-10-08
+  request_text: >
+    Non-standard deal approvals bounce between Salesforce, email and the finance team. We
+    spend 20+ hours a month chasing approvals for discounts and payment terms.
+  type: automation
+  work_item: deal approval request
+  new_system: null
+  systems: [Salesforce, NetSuite, Slack]
+  integrations:
+    - [Salesforce, Slack, "approval requests"]
+    - [Salesforce, NetSuite, "approved terms"]
+  teams_affected: [Deal Desk, Sales Operations, Revenue Accounting]
+  users_affected: 120
+  manual_hours_per_month: 25
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [scale]
+  data_migration: false
+  confidence: medium
+  depends_on: []
+
+- id: FIN-115
+  title: Intercompany billing automation
+  requested_by: Senior Manager, Accounting
+  department: Accounting
+  sponsor: Chief Accounting Officer
+  submitted: 2026-10-25
+  request_text: >
+    Intercompany charges between entities are calculated in spreadsheets and booked by
+    hand. As we add entities, this grows every month.
+  type: automation
+  work_item: intercompany charge
+  new_system: null
+  systems: [NetSuite]
+  integrations: []
+  teams_affected: [Accounting, Tax]
+  users_affected: 8
+  manual_hours_per_month: 60
+  hard_savings_usd: 0
+  sox_relevant: true
+  audit_finding: false
+  control_gap: Manual intercompany calculations
+  deadline: null
+  deadline_reason: null
+  objectives: [close, global]
+  data_migration: false
+  confidence: medium
+  depends_on: [FIN-103]
+
+- id: FIN-116
+  title: Contract repository (CLM) implementation
+  requested_by: Associate General Counsel
+  department: Legal
+  sponsor: General Counsel
+  submitted: 2026-11-02
+  request_text: >
+    Contracts live in shared drives and email. We miss renewal dates and can't find signed
+    terms quickly. Implement a contract repository connected to procurement.
+  type: implementation
+  new_system: CLM tool
+  systems: [CLM tool, Zip, Okta]
+  integrations:
+    - [CLM tool, Zip, "contracts linked to purchases"]
+    - [CLM tool, Okta, "SSO"]
+  teams_affected: [Legal, Procurement, Finance Systems]
+  users_affected: 60
+  manual_hours_per_month: 40
+  hard_savings_usd: 20000
+  sox_relevant: false
+  audit_finding: false
+  control_gap: null
+  deadline: null
+  deadline_reason: null
+  objectives: [spend]
+  data_migration: true
+  confidence: low
+  depends_on: [FIN-101]

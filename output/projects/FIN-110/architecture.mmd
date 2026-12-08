@@ -1,0 +1,12 @@
+flowchart LR
+  users(["Accounting, Treasury"])
+  Netsuite["NetSuite"]
+  BankFeeds["Bank feeds"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  audit[("Audit log")]
+  users --> Netsuite
+  BankFeeds -- "daily statement lines" --> engine
+  engine --> Netsuite
+  engine -. "exceptions with reasons" .-> review
+  Netsuite -.-> audit

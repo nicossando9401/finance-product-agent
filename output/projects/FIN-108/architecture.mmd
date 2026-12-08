@@ -1,0 +1,8 @@
+flowchart LR
+  users(["Accounting, People, Finance Systems"])
+  GlobalPayrollProvider["Global payroll provider"]
+  Netsuite["NetSuite"]
+  audit[("Audit log")]
+  users --> GlobalPayrollProvider
+  GlobalPayrollProvider -- "payroll journals by entity and department" --> Netsuite
+  GlobalPayrollProvider -.-> audit

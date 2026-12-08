@@ -1,0 +1,894 @@
+{
+  "as_of": "2027-03-15",
+  "projects": {
+    "FIN-104": {
+      "current_stage": "Test",
+      "start": "2027-02-22",
+      "release_plan": [
+        {
+          "stage": "Intake",
+          "start": "2027-02-22",
+          "end": "2027-02-22",
+          "milestone": "Project kickoff"
+        },
+        {
+          "stage": "Define",
+          "start": "2027-02-22",
+          "end": "2027-02-26",
+          "milestone": "BRD sign-off"
+        },
+        {
+          "stage": "Design",
+          "start": "2027-02-26",
+          "end": "2027-03-02",
+          "milestone": "Solution design sign-off"
+        },
+        {
+          "stage": "Build",
+          "start": "2027-03-02",
+          "end": "2027-03-10",
+          "milestone": "Build complete"
+        },
+        {
+          "stage": "Test",
+          "start": "2027-03-10",
+          "end": "2027-03-16",
+          "milestone": "UAT sign-off"
+        },
+        {
+          "stage": "Deploy",
+          "start": "2027-03-16",
+          "end": "2027-03-18",
+          "milestone": "Production deployment approval"
+        },
+        {
+          "stage": "Hypercare",
+          "start": "2027-03-18",
+          "end": "2027-03-22",
+          "milestone": "Hypercare exit"
+        }
+      ],
+      "plan_note": null,
+      "stories": 7,
+      "test_cases": 13,
+      "gates": [
+        {
+          "gate": "Project kickoff",
+          "approvers_needed": [
+            "PMO"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "Intake scored and committed in portfolio review"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Intake",
+          "state": "passed"
+        },
+        {
+          "gate": "BRD sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "BRD",
+            "Definition of done"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Define",
+          "state": "passed"
+        },
+        {
+          "gate": "Solution design sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "PRD",
+            "Architecture diagram",
+            "Future-state process design",
+            "Release plan",
+            "Control impact assessment"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Design",
+          "state": "passed"
+        },
+        {
+          "gate": "Build complete",
+          "approvers_needed": [
+            "Peer reviewer"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "Configuration / code peer review",
+            "Unit test results",
+            "Change request raised"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Build",
+          "state": "passed"
+        },
+        {
+          "gate": "UAT sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "approvers_missing": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "evidence_needed": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "evidence_missing": [
+            "All UAT cases passed (or deferral approved)",
+            "Screenshots for every test case"
+          ],
+          "blockers": [
+            "1 failed test case(s): FIN-104-TC005",
+            "1 test case(s) not run yet",
+            "1 passed case(s) missing screenshot evidence: FIN-104-TC009"
+          ],
+          "can_advance": false,
+          "stage": "Test",
+          "state": "current"
+        },
+        {
+          "gate": "Production deployment approval",
+          "approvers_needed": [
+            "Peer reviewer",
+            "System owner",
+            "Business lead"
+          ],
+          "approvers_missing": [
+            "Peer reviewer",
+            "System owner",
+            "Business lead"
+          ],
+          "evidence_needed": [
+            "Approved change request",
+            "Freeze window check",
+            "Test evidence",
+            "UAT sign-off",
+            "Rollback plan"
+          ],
+          "evidence_missing": [
+            "Approved change request",
+            "Freeze window check",
+            "Test evidence",
+            "UAT sign-off",
+            "Rollback plan"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Deploy",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Hypercare exit",
+          "approvers_needed": [
+            "Business lead"
+          ],
+          "approvers_missing": [
+            "Business lead"
+          ],
+          "evidence_needed": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "evidence_missing": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Hypercare",
+          "state": "upcoming"
+        }
+      ]
+    },
+    "FIN-112": {
+      "current_stage": "Define",
+      "start": "2027-03-01",
+      "release_plan": [
+        {
+          "stage": "Intake",
+          "start": "2027-03-01",
+          "end": "2027-03-01",
+          "milestone": "Project kickoff"
+        },
+        {
+          "stage": "Define",
+          "start": "2027-03-01",
+          "end": "2027-03-09",
+          "milestone": "BRD sign-off"
+        },
+        {
+          "stage": "Design",
+          "start": "2027-03-09",
+          "end": "2027-03-17",
+          "milestone": "Solution design sign-off"
+        },
+        {
+          "stage": "Build",
+          "start": "2027-03-17",
+          "end": "2027-04-03",
+          "milestone": "Build complete"
+        },
+        {
+          "stage": "Test",
+          "start": "2027-04-03",
+          "end": "2027-04-14",
+          "milestone": "UAT sign-off"
+        },
+        {
+          "stage": "Deploy",
+          "start": "2027-04-14",
+          "end": "2027-04-17",
+          "milestone": "Production deployment approval"
+        },
+        {
+          "stage": "Hypercare",
+          "start": "2027-04-17",
+          "end": "2027-04-25",
+          "milestone": "Hypercare exit"
+        }
+      ],
+      "plan_note": null,
+      "stories": 7,
+      "test_cases": 13,
+      "gates": [
+        {
+          "gate": "Project kickoff",
+          "approvers_needed": [
+            "Project sponsor",
+            "PMO"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "Intake scored and committed in portfolio review"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Intake",
+          "state": "passed"
+        },
+        {
+          "gate": "BRD sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "evidence_needed": [
+            "BRD",
+            "Definition of done"
+          ],
+          "evidence_missing": [
+            "BRD",
+            "Definition of done"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Define",
+          "state": "current"
+        },
+        {
+          "gate": "Solution design sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "evidence_needed": [
+            "PRD",
+            "Architecture diagram",
+            "Future-state process design",
+            "Release plan",
+            "Control impact assessment"
+          ],
+          "evidence_missing": [
+            "PRD",
+            "Architecture diagram",
+            "Future-state process design",
+            "Release plan",
+            "Control impact assessment"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Design",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Build complete",
+          "approvers_needed": [
+            "Peer reviewer"
+          ],
+          "approvers_missing": [
+            "Peer reviewer"
+          ],
+          "evidence_needed": [
+            "Configuration / code peer review",
+            "Unit test results",
+            "Change request raised"
+          ],
+          "evidence_missing": [
+            "Configuration / code peer review",
+            "Unit test results",
+            "Change request raised"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Build",
+          "state": "upcoming"
+        },
+        {
+          "gate": "UAT sign-off",
+          "approvers_needed": [
+            "Project sponsor",
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "approvers_missing": [
+            "Project sponsor",
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "evidence_needed": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "evidence_missing": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "blockers": [
+            "13 test case(s) not run yet"
+          ],
+          "can_advance": false,
+          "stage": "Test",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Production deployment approval",
+          "approvers_needed": [
+            "Peer reviewer",
+            "System owner",
+            "Business lead",
+            "Project sponsor"
+          ],
+          "approvers_missing": [
+            "Peer reviewer",
+            "System owner",
+            "Business lead",
+            "Project sponsor"
+          ],
+          "evidence_needed": [
+            "Approved change request",
+            "Freeze window check",
+            "Test evidence",
+            "UAT sign-off",
+            "Rollback plan"
+          ],
+          "evidence_missing": [
+            "Approved change request",
+            "Freeze window check",
+            "Test evidence",
+            "UAT sign-off",
+            "Rollback plan"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Deploy",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Hypercare exit",
+          "approvers_needed": [
+            "Business lead"
+          ],
+          "approvers_missing": [
+            "Business lead"
+          ],
+          "evidence_needed": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "evidence_missing": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Hypercare",
+          "state": "upcoming"
+        }
+      ]
+    },
+    "FIN-103": {
+      "current_stage": "Build",
+      "start": "2027-02-01",
+      "release_plan": [
+        {
+          "stage": "Intake",
+          "start": "2027-02-01",
+          "end": "2027-02-01",
+          "milestone": "Project kickoff"
+        },
+        {
+          "stage": "Define",
+          "start": "2027-02-01",
+          "end": "2027-02-09",
+          "milestone": "BRD sign-off"
+        },
+        {
+          "stage": "Design",
+          "start": "2027-02-09",
+          "end": "2027-02-17",
+          "milestone": "Solution design sign-off"
+        },
+        {
+          "stage": "Build",
+          "start": "2027-02-17",
+          "end": "2027-03-06",
+          "milestone": "Build complete"
+        },
+        {
+          "stage": "Test",
+          "start": "2027-03-06",
+          "end": "2027-03-17",
+          "milestone": "UAT sign-off"
+        },
+        {
+          "stage": "Deploy",
+          "start": "2027-03-17",
+          "end": "2027-03-20",
+          "milestone": "Production deployment approval"
+        },
+        {
+          "stage": "Hypercare",
+          "start": "2027-03-20",
+          "end": "2027-03-28",
+          "milestone": "Hypercare exit"
+        }
+      ],
+      "plan_note": null,
+      "stories": 4,
+      "test_cases": 7,
+      "gates": [
+        {
+          "gate": "Project kickoff",
+          "approvers_needed": [
+            "Project sponsor",
+            "PMO"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "Intake scored and committed in portfolio review"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Intake",
+          "state": "passed"
+        },
+        {
+          "gate": "BRD sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "BRD",
+            "Definition of done"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Define",
+          "state": "passed"
+        },
+        {
+          "gate": "Solution design sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "PRD",
+            "Architecture diagram",
+            "Future-state process design",
+            "Release plan",
+            "Data migration plan",
+            "Control impact assessment"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Design",
+          "state": "passed"
+        },
+        {
+          "gate": "Build complete",
+          "approvers_needed": [
+            "Peer reviewer"
+          ],
+          "approvers_missing": [
+            "Peer reviewer"
+          ],
+          "evidence_needed": [
+            "Configuration / code peer review",
+            "Unit test results",
+            "Change request raised"
+          ],
+          "evidence_missing": [
+            "Unit test results",
+            "Change request raised"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Build",
+          "state": "current"
+        },
+        {
+          "gate": "UAT sign-off",
+          "approvers_needed": [
+            "Project sponsor",
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "approvers_missing": [
+            "Project sponsor",
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "evidence_needed": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "evidence_missing": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "blockers": [
+            "7 test case(s) not run yet"
+          ],
+          "can_advance": false,
+          "stage": "Test",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Production deployment approval",
+          "approvers_needed": [
+            "Peer reviewer",
+            "System owner",
+            "Business owner",
+            "Change advisory review",
+            "Business lead",
+            "Project sponsor"
+          ],
+          "approvers_missing": [
+            "Peer reviewer",
+            "System owner",
+            "Business owner",
+            "Change advisory review",
+            "Business lead",
+            "Project sponsor"
+          ],
+          "evidence_needed": [
+            "Approved change request",
+            "Freeze window check",
+            "Test evidence",
+            "UAT sign-off",
+            "Rollback plan",
+            "Deployment plan and window",
+            "Post-deployment validation plan"
+          ],
+          "evidence_missing": [
+            "Approved change request",
+            "Freeze window check",
+            "Test evidence",
+            "UAT sign-off",
+            "Rollback plan",
+            "Deployment plan and window",
+            "Post-deployment validation plan"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Deploy",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Hypercare exit",
+          "approvers_needed": [
+            "Business lead"
+          ],
+          "approvers_missing": [
+            "Business lead"
+          ],
+          "evidence_needed": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "evidence_missing": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Hypercare",
+          "state": "upcoming"
+        }
+      ]
+    },
+    "FIN-102": {
+      "current_stage": "Design",
+      "start": "2027-02-01",
+      "release_plan": [
+        {
+          "stage": "Intake",
+          "start": "2027-02-01",
+          "end": "2027-02-01",
+          "milestone": "Project kickoff"
+        },
+        {
+          "stage": "Define",
+          "start": "2027-02-01",
+          "end": "2027-02-26",
+          "milestone": "BRD sign-off"
+        },
+        {
+          "stage": "Design",
+          "start": "2027-02-26",
+          "end": "2027-03-23",
+          "milestone": "Solution design sign-off"
+        },
+        {
+          "stage": "Build",
+          "start": "2027-03-23",
+          "end": "2027-05-12",
+          "milestone": "Build complete"
+        },
+        {
+          "stage": "Test",
+          "start": "2027-05-12",
+          "end": "2027-06-15",
+          "milestone": "UAT sign-off"
+        },
+        {
+          "stage": "Deploy",
+          "start": "2027-06-15",
+          "end": "2027-06-23",
+          "milestone": "Production deployment approval"
+        },
+        {
+          "stage": "Hypercare",
+          "start": "2027-06-23",
+          "end": "2027-07-18",
+          "milestone": "Hypercare exit"
+        }
+      ],
+      "plan_note": null,
+      "stories": 11,
+      "test_cases": 15,
+      "gates": [
+        {
+          "gate": "Project kickoff",
+          "approvers_needed": [
+            "Project sponsor",
+            "PMO"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "Intake scored and committed in portfolio review"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Intake",
+          "state": "passed"
+        },
+        {
+          "gate": "BRD sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead"
+          ],
+          "approvers_missing": [],
+          "evidence_needed": [
+            "BRD",
+            "Definition of done"
+          ],
+          "evidence_missing": [],
+          "blockers": [],
+          "can_advance": true,
+          "stage": "Define",
+          "state": "passed"
+        },
+        {
+          "gate": "Solution design sign-off",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead",
+            "Security reviewer"
+          ],
+          "approvers_missing": [
+            "Technical lead",
+            "Security reviewer"
+          ],
+          "evidence_needed": [
+            "PRD",
+            "Architecture diagram",
+            "Future-state process design",
+            "Release plan",
+            "Security review",
+            "Data migration plan",
+            "Control impact assessment"
+          ],
+          "evidence_missing": [
+            "Security review",
+            "Control impact assessment"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Design",
+          "state": "current"
+        },
+        {
+          "gate": "Build complete",
+          "approvers_needed": [
+            "Peer reviewer"
+          ],
+          "approvers_missing": [
+            "Peer reviewer"
+          ],
+          "evidence_needed": [
+            "Configuration / code peer review",
+            "Unit test results",
+            "Cutover plan drafted"
+          ],
+          "evidence_missing": [
+            "Configuration / code peer review",
+            "Unit test results",
+            "Cutover plan drafted"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Build",
+          "state": "upcoming"
+        },
+        {
+          "gate": "UAT sign-off",
+          "approvers_needed": [
+            "Project sponsor",
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "approvers_missing": [
+            "Project sponsor",
+            "Business lead",
+            "Technical lead",
+            "Testing participants"
+          ],
+          "evidence_needed": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "evidence_missing": [
+            "All UAT cases passed (or deferral approved)",
+            "Defects logged and retested",
+            "Screenshots for every test case"
+          ],
+          "blockers": [
+            "15 test case(s) not run yet"
+          ],
+          "can_advance": false,
+          "stage": "Test",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Production deployment approval",
+          "approvers_needed": [
+            "Business lead",
+            "Technical lead",
+            "IT / ITGC owner",
+            "Project sponsor"
+          ],
+          "approvers_missing": [
+            "Business lead",
+            "Technical lead",
+            "IT / ITGC owner",
+            "Project sponsor"
+          ],
+          "evidence_needed": [
+            "Go/no-go checklist",
+            "Cutover plan",
+            "User access review and SoD check",
+            "ITGC onboarding (access, change management, backups)",
+            "Training complete",
+            "Hypercare plan",
+            "Data migration tie-out signed (row counts, field comparison, variances resolved)"
+          ],
+          "evidence_missing": [
+            "Go/no-go checklist",
+            "Cutover plan",
+            "User access review and SoD check",
+            "ITGC onboarding (access, change management, backups)",
+            "Training complete",
+            "Hypercare plan",
+            "Data migration tie-out signed (row counts, field comparison, variances resolved)"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Deploy",
+          "state": "upcoming"
+        },
+        {
+          "gate": "Hypercare exit",
+          "approvers_needed": [
+            "Business lead"
+          ],
+          "approvers_missing": [
+            "Business lead"
+          ],
+          "evidence_needed": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "evidence_missing": [
+            "No open critical defects",
+            "Hypercare metrics reviewed",
+            "Handover to support (KTLO)"
+          ],
+          "blockers": [],
+          "can_advance": false,
+          "stage": "Hypercare",
+          "state": "upcoming"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+flowchart LR
+  users(["Deal Desk, Sales Operations, Revenue Accounting"])
+  Salesforce["Salesforce"]
+  Netsuite["NetSuite"]
+  Slack["Slack"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  audit[("Audit log")]
+  users --> Salesforce
+  Salesforce -- "approval requests" --> engine
+  engine --> Slack
+  engine -. "exceptions with reasons" .-> review
+  Salesforce -- "approved terms" --> Netsuite
+  Salesforce -.-> audit

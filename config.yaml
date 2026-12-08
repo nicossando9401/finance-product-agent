@@ -1,0 +1,61 @@
+# Finance PMO agent: every rule the agents use lives here.
+# Change a weight, a threshold or a capacity number, rerun, and the portfolio re-ranks.
+
+company: Northwind Cloud (fictional)
+fiscal_year_start_month: 2        # FY starts Feb 1; quarters end Apr, Jul, Oct, Jan
+planning_as_of: 2026-12-08        # "today" for the sample run; quarters are planned from the next one
+
+# ---------------------------------------------------------------- scoring
+# Each factor is scored 1-5 with the bands below, then weighted into a
+# Cost of Delay (1-5). Priority = Cost of Delay x confidence / size factor, shown 0-100.
+loaded_hourly_rate: 75            # USD, used to turn hours saved into dollars
+
+weights:                          # must add up to 1.0
+  financial_value: 0.30
+  strategic_alignment: 0.20
+  risk_reduction: 0.20
+  time_criticality: 0.15
+  reach: 0.15
+
+bands:
+  financial_value_usd: [25000, 75000, 150000, 300000]   # annual value -> 1..5
+  reach_teams: [1, 2, 4, 6]                              # teams affected -> 1..5
+  time_criticality_days: [90, 180, 365]                  # days to hard deadline -> 5, 4, 3 (else 2, or 1 with no deadline)
+
+confidence_factor: {high: 1.0, medium: 0.85, low: 0.7}
+size_factor: {XS: 0.8, S: 0.9, M: 1.0, L: 1.15, XL: 1.3}
+
+# ---------------------------------------------------------------- sizing
+# Complexity points -> t-shirt size, team hours and calendar weeks
+size_thresholds: {XS: 3, S: 6, M: 10, L: 15}            # points up to this value; above L is XL
+size_effort:
+  XS: {hours: 60, weeks: 2}
+  S: {hours: 160, weeks: 4}
+  M: {hours: 400, weeks: 8}
+  L: {hours: 800, weeks: 14}
+  XL: {hours: 1400, weeks: 24}
+
+# ---------------------------------------------------------------- capacity
+team:
+  members: 7                      # Finance Systems team
+  hours_per_quarter_each: 500
+  ktlo_pct: 40                    # keeping the lights on: support, bill run, close, admin
+  admin_pct: 10                   # meetings, management, training
+quarters_to_plan: 4
+
+# ---------------------------------------------------------------- overlap
+overlap_threshold: 0.40           # similarity (0-1) above which two requests are flagged
+merge_threshold: 0.45             # above this, the lower-ranked request is marked as a merge candidate
+
+# ---------------------------------------------------------------- governance
+broad_audience_teams: 4           # 4+ teams affected = sponsor sign-offs required
+freeze_days_before_quarter_end: 10
+change_risk_points:               # points per factor; total decides the change tier
+  sox_relevant: 3
+  posts_financial_data: 2
+  integration_change: 2
+  over_100_users: 1
+  hard_to_reverse: 3
+change_tiers: {minor: 3, medium: 7}                     # points up to this value; above medium is high
+
+model: claude-sonnet-5-5

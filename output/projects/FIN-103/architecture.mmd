@@ -1,0 +1,6 @@
+flowchart LR
+  users(["Accounting, FP&A, Tax"])
+  Netsuite["NetSuite"]
+  audit[("Audit log")]
+  users --> Netsuite
+  Netsuite -.-> audit

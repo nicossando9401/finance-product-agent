@@ -1,0 +1,15 @@
+flowchart TD
+  a(["Employee submits in Brex"])
+  b["Policy checks"]
+  c["Approvals by amount, department, category"]
+  d{"Approved?"}
+  e["Back to requester with reason"]
+  f["Record created in NetSuite"]
+  g[("Audit log")]
+  a --> b
+  b --> c
+  c --> d
+  d -- "no" --> e
+  d -- "yes" --> f
+  f --> g
+  style f fill:#dbeafe,stroke:#257de0,stroke-width:2px

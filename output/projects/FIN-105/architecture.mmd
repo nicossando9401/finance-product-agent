@@ -1,0 +1,12 @@
+flowchart LR
+  users(["Accounts Payable, Procurement"])
+  Netsuite["NetSuite"]
+  ApInbox["AP inbox"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  audit[("Audit log")]
+  users --> Netsuite
+  ApInbox -- "invoice data entry" --> engine
+  engine --> Netsuite
+  engine -. "exceptions with reasons" .-> review
+  Netsuite -.-> audit

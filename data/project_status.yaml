@@ -1,0 +1,40 @@
+# Sample delivery status for the four FY28 Q1 committed projects, as of mid-quarter.
+# Fictional. Evidence links point to placeholder files, not real screenshots.
+delivery_as_of: 2027-03-15
+
+projects:
+  FIN-104:
+    start: 2027-02-22
+    current_stage: Test
+    evidence:
+      Intake: [Intake scored and committed in portfolio review]
+      Define: [BRD, Definition of done]
+      Design: [PRD, Architecture diagram, Future-state process design, Release plan, Control impact assessment]
+      Build: [Configuration / code peer review, Unit test results, Change request raised]
+      Test: [Defects logged and retested]
+    uat:
+      default: {status: Passed, tester: S. Patel, date: 2027-03-12}
+      overrides:
+        TC005: {status: Failed, defect: "DEF-231: an invoice 1.5% over the PO price was routed to review; tolerance read as 1% instead of 2%"}
+        TC009: {status: Passed, no_evidence: true}
+        TC012: {status: Not Run}
+  FIN-112:
+    start: 2027-03-01
+    current_stage: Define
+    evidence:
+      Intake: [Intake scored and committed in portfolio review]
+  FIN-103:
+    start: 2027-02-01
+    current_stage: Build
+    evidence:
+      Intake: [Intake scored and committed in portfolio review]
+      Define: [BRD, Definition of done]
+      Design: [PRD, Architecture diagram, Future-state process design, Release plan, Data migration plan, Control impact assessment]
+      Build: [Configuration / code peer review]
+  FIN-102:
+    start: 2027-02-01
+    current_stage: Design
+    evidence:
+      Intake: [Intake scored and committed in portfolio review]
+      Define: [BRD, Definition of done]
+      Design: [PRD, Architecture diagram, Future-state process design, Release plan, Data migration plan]

@@ -1,0 +1,18 @@
+# Finance objectives for the year (fictional). Weights decide how much each
+# objective counts in the strategic-alignment score.
+objectives:
+  scale:
+    name: Scale Finance without linear headcount growth
+    weight: 0.30
+  close:
+    name: Faster, audit-ready close
+    weight: 0.25
+  spend:
+    name: Spend visibility and control
+    weight: 0.20
+  ai:
+    name: AI-first finance operations
+    weight: 0.15
+  global:
+    name: Support international expansion
+    weight: 0.10

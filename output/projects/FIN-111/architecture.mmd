@@ -1,0 +1,11 @@
+flowchart LR
+  users(["Accounting, FP&A, Tax"])
+  CloseManagementTool["Close management tool"]
+  Netsuite["NetSuite"]
+  Okta["Okta"]
+  audit[("Audit log")]
+  users --> CloseManagementTool
+  CloseManagementTool -- "trial balance and reconciliations" --> Netsuite
+  CloseManagementTool -- "SSO" --> Okta
+  CloseManagementTool -.-> audit
+  style CloseManagementTool fill:#dbeafe,stroke:#257de0,stroke-width:2px

@@ -1,0 +1,9 @@
+flowchart LR
+  users(["Legal, Procurement, Finance Systems"])
+  ClmTool["CLM tool"]
+  Zip["Zip"]
+  Okta["Okta"]
+  users --> ClmTool
+  ClmTool -- "contracts linked to purchases" --> Zip
+  ClmTool -- "SSO" --> Okta
+  style ClmTool fill:#dbeafe,stroke:#257de0,stroke-width:2px

@@ -1,0 +1,10 @@
+flowchart LR
+  users(["FP&A"])
+  Looker["Looker"]
+  Netsuite["NetSuite"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  users --> Looker
+  Netsuite -- "spend by vendor, department and month" --> engine
+  engine --> Looker
+  engine -. "exceptions with reasons" .-> review

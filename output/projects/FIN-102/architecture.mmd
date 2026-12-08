@@ -1,0 +1,13 @@
+flowchart LR
+  users(["Accounting, Accounts Payable, FP&A"])
+  Brex["Brex"]
+  Netsuite["NetSuite"]
+  Workday["Workday"]
+  Okta["Okta"]
+  audit[("Audit log")]
+  users --> Brex
+  Brex -- "card transactions, expense reports, GL coding" --> Netsuite
+  Brex -- "employees, managers, departments" --> Workday
+  Brex -- "SSO" --> Okta
+  Brex -.-> audit
+  style Brex fill:#dbeafe,stroke:#257de0,stroke-width:2px

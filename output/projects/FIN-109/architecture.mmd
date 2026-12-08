@@ -1,0 +1,10 @@
+flowchart LR
+  users(["Accounts Payable, Procurement, Treasury"])
+  VendorPortal["Vendor portal"]
+  Netsuite["NetSuite"]
+  SanctionsScreeningService["Sanctions screening service"]
+  audit[("Audit log")]
+  users --> VendorPortal
+  VendorPortal -- "vendor records and bank details" --> Netsuite
+  VendorPortal -- "screening results" --> SanctionsScreeningService
+  VendorPortal -.-> audit

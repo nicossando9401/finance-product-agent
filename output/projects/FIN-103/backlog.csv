@@ -1,0 +1,5 @@
+Issue Key,Issue Type,Epic,Summary,Acceptance Criteria,Priority,Labels
+FIN-103-S01,Story,Design,"As a accounting lead, I want the future-state structure and old-to-new mapping, so that we can approve the change before building it.","Given the mapping, when reviewed, then every old value maps to exactly one new value",Must,sox
+FIN-103-S02,Story,Build in sandbox,"As the system owner, I want the change built and tested in a sandbox first, so that production is never the test environment.","Given the sandbox build, when unit tests run, then all pass before UAT starts",Must,sox
+FIN-103-S03,Story,Impact on dependents,"As a report owner, I want saved searches, reports and integrations updated for the change, so that nothing downstream breaks.","Given the dependency list, when the change is applied, then each dependent report and integration is retested",Must,sox
+FIN-103-S04,Story,Remap data,"As the Controller, I want balances and records remapped with a tie-out, so that the books match before and after.","Given the remap, when the tie-out runs, then balances by entity and account match the pre-change trial balance",Must,sox

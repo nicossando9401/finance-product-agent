@@ -1,0 +1,5 @@
+# Used by Streamlit Community Cloud for the dashboard.
+-r requirements.txt
+streamlit>=1.45
+altair>=5.0
+pandas>=2.0

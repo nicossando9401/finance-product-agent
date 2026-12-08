@@ -1,0 +1,14 @@
+flowchart TD
+  a(["Change designed and approved"])
+  b["Built in sandbox"]
+  c["Tested: unit, dependents, UAT"]
+  d{"Change request approved?"}
+  e["Deployed to production"]
+  f["Post-deployment validation"]
+  a --> b
+  b --> c
+  c --> d
+  d -- "yes" --> e
+  d -- "no" --> b
+  e --> f
+  style e fill:#dbeafe,stroke:#257de0,stroke-width:2px

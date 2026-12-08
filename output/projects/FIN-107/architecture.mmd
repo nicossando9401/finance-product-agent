@@ -1,0 +1,12 @@
+flowchart LR
+  users(["Procurement, All employees"])
+  Zip["Zip"]
+  Slack["Slack"]
+  Claude["Claude"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  users --> Zip
+  Claude -- "supplier status and draft requests (MCP)" --> engine
+  engine --> Zip
+  engine -. "exceptions with reasons" .-> review
+  Claude -- "employee questions" --> Slack

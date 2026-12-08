@@ -1,0 +1,12 @@
+flowchart LR
+  users(["Accounting, Internal Audit"])
+  Brex["Brex"]
+  Netsuite["NetSuite"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  audit[("Audit log")]
+  users --> Brex
+  Brex -- "flagged expenses and audit results" --> engine
+  engine --> Netsuite
+  engine -. "exceptions with reasons" .-> review
+  Brex -.-> audit

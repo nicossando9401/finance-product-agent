@@ -1,0 +1,1585 @@
+{
+  "generated": "2026-12-08",
+  "mode": "offline",
+  "projects": [
+    {
+      "id": "FIN-112",
+      "title": "SOX user access review automation",
+      "requested_by": "Manager, SOX Compliance",
+      "department": "Compliance",
+      "sponsor": "Chief Accounting Officer",
+      "submitted": "2026-11-12",
+      "request_text": "Quarterly user access reviews for NetSuite, Zip and Brex are pulled by hand, sent by email and chased for weeks. Last audit noted late reviews. Automate the extracts, reviewer routing and evidence.\n",
+      "type": "automation",
+      "work_item": "user access record",
+      "new_system": null,
+      "systems": [
+        "Okta",
+        "NetSuite",
+        "Zip",
+        "Brex"
+      ],
+      "integrations": [
+        [
+          "NetSuite",
+          "Okta",
+          "user and role extracts"
+        ]
+      ],
+      "teams_affected": [
+        "Compliance",
+        "IT",
+        "Finance Systems",
+        "Accounting"
+      ],
+      "users_affected": 60,
+      "manual_hours_per_month": 45,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": true,
+      "control_gap": "Late access reviews noted by auditors",
+      "deadline": "2027-04-30",
+      "deadline_reason": "Next quarterly access review must be on time",
+      "objectives": [
+        "close",
+        "scale"
+      ],
+      "data_migration": false,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 9.0,
+      "size": "M",
+      "effort_hours": 400,
+      "duration_weeks": 8,
+      "track": "change",
+      "broad_audience": true,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Compliance, IT, Finance Systems, Accounting"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 2,
+          "why": "$40,500/yr: 45 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 5,
+          "why": "Supports: Faster, audit-ready close; Scale Finance without linear headcount growth"
+        },
+        "risk_reduction": {
+          "score": 5,
+          "why": "SOX-relevant; open audit finding; control gap: Late access reviews noted by auditors"
+        },
+        "time_criticality": {
+          "score": 4,
+          "why": "143 days to Apr 30, 2027 (Next quarterly access review must be on time)"
+        },
+        "reach": {
+          "score": 4,
+          "why": "4 teams, ~60 users"
+        }
+      },
+      "annual_value_usd": 40500,
+      "cost_of_delay": 3.8,
+      "priority": 76.0,
+      "rank": 1,
+      "plan": {
+        "quarter": "FY28 Q1",
+        "quarter_index": 0,
+        "status": "Committed",
+        "finish": "2027-03-29",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-104",
+      "title": "AP invoice auto-approval (3-way match)",
+      "requested_by": "Manager, Accounts Payable",
+      "department": "Accounts Payable",
+      "sponsor": "Controller",
+      "submitted": "2026-11-03",
+      "request_text": "AP touches every invoice even though most match the PO exactly. We spend about 220 hours a month matching invoices to POs and receipts. Auto-approve clean matches and route exceptions with a reason.\n",
+      "type": "automation",
+      "work_item": "invoice",
+      "new_system": null,
+      "systems": [
+        "NetSuite",
+        "AP inbox"
+      ],
+      "integrations": [
+        [
+          "AP inbox",
+          "NetSuite",
+          "invoice fields into vendor bills"
+        ]
+      ],
+      "teams_affected": [
+        "Accounts Payable",
+        "Procurement"
+      ],
+      "users_affected": 25,
+      "manual_hours_per_month": 220,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "scale",
+        "ai",
+        "close"
+      ],
+      "data_migration": false,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 6.0,
+      "size": "S",
+      "effort_hours": 160,
+      "duration_weeks": 4,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Accounts Payable, Procurement"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 4,
+          "why": "$198,000/yr: 220 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 5,
+          "why": "Supports: Scale Finance without linear headcount growth; AI-first finance operations; Faster, audit-ready close"
+        },
+        "risk_reduction": {
+          "score": 3,
+          "why": "SOX-relevant"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "2 teams, ~25 users"
+        }
+      },
+      "annual_value_usd": 198000,
+      "cost_of_delay": 3.4,
+      "priority": 75.6,
+      "rank": 2,
+      "plan": {
+        "quarter": "FY28 Q1",
+        "quarter_index": 0,
+        "status": "Committed",
+        "finish": "2027-03-01",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": [
+        {
+          "a": "FIN-104",
+          "b": "FIN-105",
+          "similarity": 0.52,
+          "shared_systems": [
+            "AP inbox",
+            "NetSuite"
+          ],
+          "shared_words": [
+            "invoice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FIN-103",
+      "title": "Chart of Accounts redesign for international expansion",
+      "requested_by": "Chief Accounting Officer",
+      "department": "Accounting",
+      "sponsor": "CFO",
+      "submitted": "2026-09-05",
+      "request_text": "Each entity maps accounts and departments differently, so consolidation needs manual reclasses every month. We are opening five more countries next year and the current structure will not scale. Redesign the COA and segments in NetSuite before the new entities open on May 1.\n",
+      "type": "enhancement",
+      "new_system": null,
+      "systems": [
+        "NetSuite"
+      ],
+      "integrations": [],
+      "teams_affected": [
+        "Accounting",
+        "FP&A",
+        "Tax",
+        "Finance Systems"
+      ],
+      "users_affected": 80,
+      "manual_hours_per_month": 90,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": "Inconsistent account and department mapping across entities",
+      "deadline": "2027-04-30",
+      "deadline_reason": "New entities open May 1",
+      "objectives": [
+        "global",
+        "close"
+      ],
+      "data_migration": true,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 7.0,
+      "size": "M",
+      "effort_hours": 400,
+      "duration_weeks": 8,
+      "track": "change",
+      "broad_audience": true,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Data migration owner",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, FP&A, Tax, Finance Systems"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 3,
+          "why": "$81,000/yr: 90 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: Support international expansion; Faster, audit-ready close"
+        },
+        "risk_reduction": {
+          "score": 4,
+          "why": "SOX-relevant; control gap: Inconsistent account and department mapping across entities"
+        },
+        "time_criticality": {
+          "score": 4,
+          "why": "143 days to Apr 30, 2027 (New entities open May 1)"
+        },
+        "reach": {
+          "score": 4,
+          "why": "4 teams, ~80 users"
+        }
+      },
+      "annual_value_usd": 81000,
+      "cost_of_delay": 3.5,
+      "priority": 70.0,
+      "rank": 3,
+      "plan": {
+        "quarter": "FY28 Q1",
+        "quarter_index": 0,
+        "status": "Committed",
+        "finish": "2027-03-29",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-110",
+      "title": "Bank reconciliation automation",
+      "requested_by": "Senior Manager, Accounting",
+      "department": "Accounting",
+      "sponsor": "Controller",
+      "submitted": "2026-10-30",
+      "request_text": "We reconcile 40 bank accounts in spreadsheets every month. Auto-match bank feed lines to NetSuite and only work the exceptions.\n",
+      "type": "automation",
+      "work_item": "bank statement line",
+      "new_system": null,
+      "systems": [
+        "NetSuite",
+        "Bank feeds"
+      ],
+      "integrations": [
+        [
+          "Bank feeds",
+          "NetSuite",
+          "daily statement lines"
+        ]
+      ],
+      "teams_affected": [
+        "Accounting",
+        "Treasury"
+      ],
+      "users_affected": 10,
+      "manual_hours_per_month": 150,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "close",
+        "scale"
+      ],
+      "data_migration": false,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 6.0,
+      "size": "S",
+      "effort_hours": 160,
+      "duration_weeks": 4,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, Treasury"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 3,
+          "why": "$135,000/yr: 150 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 5,
+          "why": "Supports: Faster, audit-ready close; Scale Finance without linear headcount growth"
+        },
+        "risk_reduction": {
+          "score": 3,
+          "why": "SOX-relevant"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "2 teams, ~10 users"
+        }
+      },
+      "annual_value_usd": 135000,
+      "cost_of_delay": 3.1,
+      "priority": 68.9,
+      "rank": 4,
+      "plan": {
+        "quarter": "FY28 Q2",
+        "quarter_index": 1,
+        "status": "Planned",
+        "finish": "2027-05-29",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-108",
+      "title": "Global payroll to NetSuite integration (new entities)",
+      "requested_by": "Manager, Payroll Accounting",
+      "department": "Accounting",
+      "sponsor": "Controller",
+      "submitted": "2026-10-14",
+      "request_text": "Payroll journals for our international entities are built by hand from provider reports, about 90 hours a month, and they break whenever department names differ. With five new countries coming, automate the payroll journal into NetSuite.\n",
+      "type": "integration",
+      "new_system": null,
+      "systems": [
+        "Global payroll provider",
+        "NetSuite"
+      ],
+      "integrations": [
+        [
+          "Global payroll provider",
+          "NetSuite",
+          "payroll journals by entity and department"
+        ]
+      ],
+      "teams_affected": [
+        "Accounting",
+        "People",
+        "Finance Systems"
+      ],
+      "users_affected": 15,
+      "manual_hours_per_month": 90,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": "Manual journal entries from provider reports",
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "global",
+        "close",
+        "scale"
+      ],
+      "data_migration": false,
+      "confidence": "high",
+      "depends_on": [
+        "FIN-103"
+      ],
+      "complexity_points": 6.5,
+      "size": "M",
+      "effort_hours": 400,
+      "duration_weeks": 8,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, People, Finance Systems"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 3,
+          "why": "$81,000/yr: 90 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 5,
+          "why": "Supports: Support international expansion; Faster, audit-ready close; Scale Finance without linear headcount growth"
+        },
+        "risk_reduction": {
+          "score": 4,
+          "why": "SOX-relevant; control gap: Manual journal entries from provider reports"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "3 teams, ~15 users"
+        }
+      },
+      "annual_value_usd": 81000,
+      "cost_of_delay": 3.3,
+      "priority": 66.0,
+      "rank": 5,
+      "plan": {
+        "quarter": "FY28 Q2",
+        "quarter_index": 1,
+        "status": "Planned",
+        "finish": "2027-06-26",
+        "deadline_risk": false,
+        "reason": "fits capacity after FIN-103"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-106",
+      "title": "AI expense audit and policy checks",
+      "requested_by": "Manager, Internal Audit",
+      "department": "Internal Audit",
+      "sponsor": "Controller",
+      "submitted": "2026-11-10",
+      "request_text": "We spot-check about 5% of expense reports by hand and find duplicates, split purchases and personal spend late. Check every expense line against policy and only send risky ones to reviewers.\n",
+      "type": "automation",
+      "work_item": "expense line",
+      "new_system": null,
+      "systems": [
+        "Brex",
+        "NetSuite"
+      ],
+      "integrations": [
+        [
+          "Brex",
+          "NetSuite",
+          "flagged expenses and audit results"
+        ]
+      ],
+      "teams_affected": [
+        "Accounting",
+        "Internal Audit"
+      ],
+      "users_affected": 900,
+      "manual_hours_per_month": 140,
+      "hard_savings_usd": 30000,
+      "sox_relevant": true,
+      "audit_finding": true,
+      "control_gap": "Only 5% of expense reports are reviewed",
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "spend",
+        "ai"
+      ],
+      "data_migration": false,
+      "confidence": "medium",
+      "depends_on": [
+        "FIN-102"
+      ],
+      "complexity_points": 6.0,
+      "size": "S",
+      "effort_hours": 160,
+      "duration_weeks": 4,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, Internal Audit"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 4,
+          "why": "$156,000/yr: 140 h/month x 12 x $75 + $30,000 hard savings"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: Spend visibility and control; AI-first finance operations"
+        },
+        "risk_reduction": {
+          "score": 5,
+          "why": "SOX-relevant; open audit finding; control gap: Only 5% of expense reports are reviewed"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "2 teams, ~900 users"
+        }
+      },
+      "annual_value_usd": 156000,
+      "cost_of_delay": 3.4,
+      "priority": 64.2,
+      "rank": 6,
+      "plan": {
+        "quarter": "FY28 Q3",
+        "quarter_index": 2,
+        "status": "Planned",
+        "finish": "2027-08-29",
+        "deadline_risk": false,
+        "reason": "fits capacity after FIN-102"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-102",
+      "title": "Corporate card and expense implementation (Brex)",
+      "requested_by": "Controller",
+      "department": "Accounting",
+      "sponsor": "CFO",
+      "submitted": "2026-09-18",
+      "request_text": "Our legacy expense tool contract ends July 31. Employees wait 3-4 weeks for reimbursement, receipts are chased by hand at month end, and there is no real-time view of card spend. Replace it with a corporate card and expense platform that syncs to NetSuite.\n",
+      "type": "implementation",
+      "new_system": "Brex",
+      "systems": [
+        "Brex",
+        "NetSuite",
+        "Workday",
+        "Okta"
+      ],
+      "integrations": [
+        [
+          "Brex",
+          "NetSuite",
+          "card transactions, expense reports, GL coding"
+        ],
+        [
+          "Brex",
+          "Workday",
+          "employees, managers, departments"
+        ],
+        [
+          "Brex",
+          "Okta",
+          "SSO"
+        ]
+      ],
+      "teams_affected": [
+        "Accounting",
+        "Accounts Payable",
+        "FP&A",
+        "People",
+        "All employees"
+      ],
+      "users_affected": 900,
+      "manual_hours_per_month": 160,
+      "hard_savings_usd": 45000,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": "Expense policy enforced manually after the fact",
+      "deadline": "2027-07-31",
+      "deadline_reason": "Legacy expense tool contract ends",
+      "objectives": [
+        "spend",
+        "scale"
+      ],
+      "data_migration": true,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 20.5,
+      "size": "XL",
+      "effort_hours": 1400,
+      "duration_weeks": 24,
+      "track": "go-live",
+      "broad_audience": true,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Brex implementation partner or admin",
+        "Security reviewer",
+        "Data migration owner",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, Accounts Payable, FP&A, People"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 4,
+          "why": "$189,000/yr: 160 h/month x 12 x $75 + $45,000 hard savings"
+        },
+        "strategic_alignment": {
+          "score": 4,
+          "why": "Supports: Spend visibility and control; Scale Finance without linear headcount growth"
+        },
+        "risk_reduction": {
+          "score": 4,
+          "why": "SOX-relevant; control gap: Expense policy enforced manually after the fact"
+        },
+        "time_criticality": {
+          "score": 3,
+          "why": "235 days to Jul 31, 2027 (Legacy expense tool contract ends)"
+        },
+        "reach": {
+          "score": 4,
+          "why": "5 teams, ~900 users"
+        }
+      },
+      "annual_value_usd": 189000,
+      "cost_of_delay": 3.85,
+      "priority": 59.2,
+      "rank": 7,
+      "plan": {
+        "quarter": "FY28 Q1",
+        "quarter_index": 0,
+        "status": "Committed",
+        "finish": "2027-07-19",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-109",
+      "title": "Supplier onboarding with bank validation and sanctions screening",
+      "requested_by": "Manager, Accounts Payable",
+      "department": "Accounts Payable",
+      "sponsor": "Controller",
+      "submitted": "2026-10-21",
+      "request_text": "Vendor bank details arrive by email and are typed into NetSuite. Last quarter audit flagged this as a payment fraud risk. We need a self-service onboarding form with bank validation by country, a callback step, and sanctions screening before a vendor is active.\n",
+      "type": "enhancement",
+      "new_system": null,
+      "systems": [
+        "Vendor portal",
+        "NetSuite",
+        "Sanctions screening service"
+      ],
+      "integrations": [
+        [
+          "Vendor portal",
+          "NetSuite",
+          "vendor records and bank details"
+        ],
+        [
+          "Vendor portal",
+          "Sanctions screening service",
+          "screening results"
+        ]
+      ],
+      "teams_affected": [
+        "Accounts Payable",
+        "Procurement",
+        "Treasury",
+        "Legal"
+      ],
+      "users_affected": 30,
+      "manual_hours_per_month": 70,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": true,
+      "control_gap": "Bank details collected by email with no verification",
+      "deadline": "2027-09-30",
+      "deadline_reason": "Audit remediation due date",
+      "objectives": [
+        "spend",
+        "global"
+      ],
+      "data_migration": true,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 13.0,
+      "size": "L",
+      "effort_hours": 800,
+      "duration_weeks": 14,
+      "track": "change",
+      "broad_audience": true,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Data migration owner",
+        "SOX compliance reviewer",
+        "UAT testers from Accounts Payable, Procurement, Treasury, Legal"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 2,
+          "why": "$63,000/yr: 70 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: Spend visibility and control; Support international expansion"
+        },
+        "risk_reduction": {
+          "score": 5,
+          "why": "SOX-relevant; open audit finding; control gap: Bank details collected by email with no verification"
+        },
+        "time_criticality": {
+          "score": 3,
+          "why": "296 days to Sep 30, 2027 (Audit remediation due date)"
+        },
+        "reach": {
+          "score": 4,
+          "why": "4 teams, ~30 users"
+        }
+      },
+      "annual_value_usd": 63000,
+      "cost_of_delay": 3.25,
+      "priority": 56.5,
+      "rank": 8,
+      "plan": {
+        "quarter": "FY28 Q2",
+        "quarter_index": 1,
+        "status": "Planned",
+        "finish": "2027-08-07",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-115",
+      "title": "Intercompany billing automation",
+      "requested_by": "Senior Manager, Accounting",
+      "department": "Accounting",
+      "sponsor": "Chief Accounting Officer",
+      "submitted": "2026-10-25",
+      "request_text": "Intercompany charges between entities are calculated in spreadsheets and booked by hand. As we add entities, this grows every month.\n",
+      "type": "automation",
+      "work_item": "intercompany charge",
+      "new_system": null,
+      "systems": [
+        "NetSuite"
+      ],
+      "integrations": [],
+      "teams_affected": [
+        "Accounting",
+        "Tax"
+      ],
+      "users_affected": 8,
+      "manual_hours_per_month": 60,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": "Manual intercompany calculations",
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "close",
+        "global"
+      ],
+      "data_migration": false,
+      "confidence": "medium",
+      "depends_on": [
+        "FIN-103"
+      ],
+      "complexity_points": 3.0,
+      "size": "XS",
+      "effort_hours": 60,
+      "duration_weeks": 2,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, Tax"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 2,
+          "why": "$54,000/yr: 60 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: Faster, audit-ready close; Support international expansion"
+        },
+        "risk_reduction": {
+          "score": 4,
+          "why": "SOX-relevant; control gap: Manual intercompany calculations"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "2 teams, ~8 users"
+        }
+      },
+      "annual_value_usd": 54000,
+      "cost_of_delay": 2.6,
+      "priority": 55.2,
+      "rank": 9,
+      "plan": {
+        "quarter": "FY28 Q2",
+        "quarter_index": 1,
+        "status": "Planned",
+        "finish": "2027-05-15",
+        "deadline_risk": false,
+        "reason": "fits capacity after FIN-103"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-105",
+      "title": "Invoice capture (OCR) for the AP inbox",
+      "requested_by": "Senior Analyst, Procurement Operations",
+      "department": "Procurement",
+      "sponsor": "Director, Procurement",
+      "submitted": "2026-11-20",
+      "request_text": "Vendors email PDF invoices to the AP inbox and someone keys them into NetSuite. Can we add OCR so invoices are read automatically and matched to the PO?\n",
+      "type": "automation",
+      "work_item": "invoice",
+      "new_system": null,
+      "systems": [
+        "NetSuite",
+        "AP inbox"
+      ],
+      "integrations": [
+        [
+          "AP inbox",
+          "NetSuite",
+          "invoice data entry"
+        ]
+      ],
+      "teams_affected": [
+        "Accounts Payable",
+        "Procurement"
+      ],
+      "users_affected": 25,
+      "manual_hours_per_month": 120,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "scale",
+        "ai"
+      ],
+      "data_migration": false,
+      "confidence": "medium",
+      "depends_on": [],
+      "complexity_points": 6.0,
+      "size": "S",
+      "effort_hours": 160,
+      "duration_weeks": 4,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Accounts Payable, Procurement"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 3,
+          "why": "$108,000/yr: 120 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 4,
+          "why": "Supports: Scale Finance without linear headcount growth; AI-first finance operations"
+        },
+        "risk_reduction": {
+          "score": 3,
+          "why": "SOX-relevant"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "2 teams, ~25 users"
+        }
+      },
+      "annual_value_usd": 108000,
+      "cost_of_delay": 2.9,
+      "priority": 54.8,
+      "rank": 10,
+      "plan": {
+        "quarter": null,
+        "quarter_index": null,
+        "status": "Merge candidate",
+        "reason": "overlaps a higher-ranked request; merge before staffing",
+        "finish": null,
+        "deadline_risk": false
+      },
+      "overlaps": [
+        {
+          "a": "FIN-104",
+          "b": "FIN-105",
+          "similarity": 0.52,
+          "shared_systems": [
+            "AP inbox",
+            "NetSuite"
+          ],
+          "shared_words": [
+            "invoice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FIN-101",
+      "title": "Intake-to-procure platform (Zip)",
+      "requested_by": "Director, Procurement",
+      "department": "Procurement",
+      "sponsor": "VP, Finance",
+      "submitted": "2026-10-02",
+      "request_text": "Purchase requests come in through email, Slack and spreadsheets. Approvals happen in inboxes, so we can't prove who approved what, POs get created after the invoice shows up, and Legal and Security reviews are missed. We want one intake front door with approval workflows that create the vendor and PO in NetSuite.\n",
+      "type": "implementation",
+      "new_system": "Zip",
+      "systems": [
+        "Zip",
+        "NetSuite",
+        "Okta",
+        "Slack"
+      ],
+      "integrations": [
+        [
+          "Zip",
+          "NetSuite",
+          "vendors, POs and approvals"
+        ],
+        [
+          "Zip",
+          "Okta",
+          "SSO and user provisioning"
+        ],
+        [
+          "Zip",
+          "Slack",
+          "approval notifications"
+        ]
+      ],
+      "teams_affected": [
+        "Procurement",
+        "Accounts Payable",
+        "Legal",
+        "Security",
+        "IT",
+        "FP&A"
+      ],
+      "users_affected": 400,
+      "manual_hours_per_month": 320,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": "Purchase approvals by email; PO not enforced before invoice",
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "spend",
+        "scale"
+      ],
+      "data_migration": true,
+      "confidence": "medium",
+      "depends_on": [],
+      "complexity_points": 21.0,
+      "size": "XL",
+      "effort_hours": 1400,
+      "duration_weeks": 24,
+      "track": "go-live",
+      "broad_audience": true,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Zip implementation partner or admin",
+        "Security reviewer",
+        "Data migration owner",
+        "SOX compliance reviewer",
+        "UAT testers from Procurement, Accounts Payable, Legal, Security, IT, FP&A"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 4,
+          "why": "$288,000/yr: 320 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 4,
+          "why": "Supports: Spend visibility and control; Scale Finance without linear headcount growth"
+        },
+        "risk_reduction": {
+          "score": 4,
+          "why": "SOX-relevant; control gap: Purchase approvals by email; PO not enforced before invoice"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 5,
+          "why": "6 teams, ~400 users"
+        }
+      },
+      "annual_value_usd": 288000,
+      "cost_of_delay": 3.7,
+      "priority": 48.4,
+      "rank": 11,
+      "plan": {
+        "quarter": "FY28 Q3",
+        "quarter_index": 2,
+        "status": "Planned",
+        "finish": "2028-01-16",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-111",
+      "title": "Close management tool implementation",
+      "requested_by": "Controller",
+      "department": "Accounting",
+      "sponsor": "CFO",
+      "submitted": "2026-09-28",
+      "request_text": "Our close checklist is a shared spreadsheet with 300 tasks. Reviews and sign-offs are tracked by hand and auditors ask for evidence every quarter. Implement a close management tool with task tracking, sign-offs and reconciliation evidence.\n",
+      "type": "implementation",
+      "new_system": "Close management tool",
+      "systems": [
+        "Close management tool",
+        "NetSuite",
+        "Okta"
+      ],
+      "integrations": [
+        [
+          "Close management tool",
+          "NetSuite",
+          "trial balance and reconciliations"
+        ],
+        [
+          "Close management tool",
+          "Okta",
+          "SSO"
+        ]
+      ],
+      "teams_affected": [
+        "Accounting",
+        "FP&A",
+        "Tax"
+      ],
+      "users_affected": 45,
+      "manual_hours_per_month": 100,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": "Close sign-offs tracked in a spreadsheet",
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "close"
+      ],
+      "data_migration": true,
+      "confidence": "medium",
+      "depends_on": [],
+      "complexity_points": 16.5,
+      "size": "XL",
+      "effort_hours": 1400,
+      "duration_weeks": 24,
+      "track": "go-live",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Close management tool implementation partner or admin",
+        "Security reviewer",
+        "Data migration owner",
+        "SOX compliance reviewer",
+        "UAT testers from Accounting, FP&A, Tax"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 3,
+          "why": "$90,000/yr: 100 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: Faster, audit-ready close"
+        },
+        "risk_reduction": {
+          "score": 4,
+          "why": "SOX-relevant; control gap: Close sign-offs tracked in a spreadsheet"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "3 teams, ~45 users"
+        }
+      },
+      "annual_value_usd": 90000,
+      "cost_of_delay": 2.9,
+      "priority": 37.9,
+      "rank": 12,
+      "plan": {
+        "quarter": null,
+        "quarter_index": null,
+        "status": "Backlog",
+        "reason": "no capacity in the planning window",
+        "finish": null,
+        "deadline_risk": false
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-113",
+      "title": "Executive spend dashboard",
+      "requested_by": "Director, FP&A",
+      "department": "FP&A",
+      "sponsor": "VP, Finance",
+      "submitted": "2026-11-18",
+      "request_text": "Execs ask FP&A for spend by vendor and department every week and we build it by hand. A self-service dashboard would free up analyst time.\n",
+      "type": "reporting",
+      "new_system": null,
+      "systems": [
+        "Looker",
+        "NetSuite"
+      ],
+      "integrations": [
+        [
+          "NetSuite",
+          "Looker",
+          "spend by vendor, department and month"
+        ]
+      ],
+      "teams_affected": [
+        "FP&A"
+      ],
+      "users_affected": 20,
+      "manual_hours_per_month": 30,
+      "hard_savings_usd": 0,
+      "sox_relevant": false,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "spend"
+      ],
+      "data_migration": false,
+      "confidence": "high",
+      "depends_on": [],
+      "complexity_points": 4.5,
+      "size": "S",
+      "effort_hours": 160,
+      "duration_weeks": 4,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "UAT testers from FP&A"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 2,
+          "why": "$27,000/yr: 30 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 2,
+          "why": "Supports: Spend visibility and control"
+        },
+        "risk_reduction": {
+          "score": 1,
+          "why": "no control or compliance driver"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 2,
+          "why": "1 teams, ~20 users"
+        }
+      },
+      "annual_value_usd": 27000,
+      "cost_of_delay": 1.65,
+      "priority": 36.7,
+      "rank": 13,
+      "plan": {
+        "quarter": "FY28 Q3",
+        "quarter_index": 2,
+        "status": "Planned",
+        "finish": "2027-08-29",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-114",
+      "title": "Deal desk approval automation",
+      "requested_by": "Manager, Deal Desk",
+      "department": "Sales Operations",
+      "sponsor": "VP, Finance",
+      "submitted": "2026-10-08",
+      "request_text": "Non-standard deal approvals bounce between Salesforce, email and the finance team. We spend 20+ hours a month chasing approvals for discounts and payment terms.\n",
+      "type": "automation",
+      "work_item": "deal approval request",
+      "new_system": null,
+      "systems": [
+        "Salesforce",
+        "NetSuite",
+        "Slack"
+      ],
+      "integrations": [
+        [
+          "Salesforce",
+          "Slack",
+          "approval requests"
+        ],
+        [
+          "Salesforce",
+          "NetSuite",
+          "approved terms"
+        ]
+      ],
+      "teams_affected": [
+        "Deal Desk",
+        "Sales Operations",
+        "Revenue Accounting"
+      ],
+      "users_affected": 120,
+      "manual_hours_per_month": 25,
+      "hard_savings_usd": 0,
+      "sox_relevant": true,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "scale"
+      ],
+      "data_migration": false,
+      "confidence": "medium",
+      "depends_on": [],
+      "complexity_points": 9.5,
+      "size": "M",
+      "effort_hours": 400,
+      "duration_weeks": 8,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "SOX compliance reviewer",
+        "UAT testers from Deal Desk, Sales Operations, Revenue Accounting"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 1,
+          "why": "$22,500/yr: 25 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: Scale Finance without linear headcount growth"
+        },
+        "risk_reduction": {
+          "score": 3,
+          "why": "SOX-relevant"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "3 teams, ~120 users"
+        }
+      },
+      "annual_value_usd": 22500,
+      "cost_of_delay": 2.1,
+      "priority": 35.7,
+      "rank": 14,
+      "plan": {
+        "quarter": "FY28 Q4",
+        "quarter_index": 3,
+        "status": "Planned",
+        "finish": "2027-12-27",
+        "deadline_risk": false,
+        "reason": "fits capacity"
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-107",
+      "title": "Procurement help assistant in Slack (MCP)",
+      "requested_by": "Director, Procurement",
+      "department": "Procurement",
+      "sponsor": "VP, Finance",
+      "submitted": "2026-11-25",
+      "request_text": "Procurement answers the same \"how do I buy X\" questions all day and half of requests arrive incomplete. An assistant in Slack that knows the policy and supplier status and pre-fills the request would save us a lot of back and forth.\n",
+      "type": "automation",
+      "work_item": "employee question",
+      "new_system": null,
+      "systems": [
+        "Zip",
+        "Slack",
+        "Claude"
+      ],
+      "integrations": [
+        [
+          "Claude",
+          "Zip",
+          "supplier status and draft requests (MCP)"
+        ],
+        [
+          "Claude",
+          "Slack",
+          "employee questions"
+        ]
+      ],
+      "teams_affected": [
+        "Procurement",
+        "All employees"
+      ],
+      "users_affected": 400,
+      "manual_hours_per_month": 60,
+      "hard_savings_usd": 0,
+      "sox_relevant": false,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "ai",
+        "spend"
+      ],
+      "data_migration": false,
+      "confidence": "low",
+      "depends_on": [
+        "FIN-101"
+      ],
+      "complexity_points": 8.0,
+      "size": "M",
+      "effort_hours": 400,
+      "duration_weeks": 8,
+      "track": "change",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "Automation / analytics developer",
+        "UAT testers from Procurement"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 2,
+          "why": "$54,000/yr: 60 h/month x 12 x $75"
+        },
+        "strategic_alignment": {
+          "score": 3,
+          "why": "Supports: AI-first finance operations; Spend visibility and control"
+        },
+        "risk_reduction": {
+          "score": 1,
+          "why": "no control or compliance driver"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "2 teams, ~400 users"
+        }
+      },
+      "annual_value_usd": 54000,
+      "cost_of_delay": 2.0,
+      "priority": 28.0,
+      "rank": 15,
+      "plan": {
+        "quarter": null,
+        "quarter_index": null,
+        "status": "Backlog",
+        "reason": "no capacity in the planning window",
+        "finish": null,
+        "deadline_risk": false
+      },
+      "overlaps": []
+    },
+    {
+      "id": "FIN-116",
+      "title": "Contract repository (CLM) implementation",
+      "requested_by": "Associate General Counsel",
+      "department": "Legal",
+      "sponsor": "General Counsel",
+      "submitted": "2026-11-02",
+      "request_text": "Contracts live in shared drives and email. We miss renewal dates and can't find signed terms quickly. Implement a contract repository connected to procurement.\n",
+      "type": "implementation",
+      "new_system": "CLM tool",
+      "systems": [
+        "CLM tool",
+        "Zip",
+        "Okta"
+      ],
+      "integrations": [
+        [
+          "CLM tool",
+          "Zip",
+          "contracts linked to purchases"
+        ],
+        [
+          "CLM tool",
+          "Okta",
+          "SSO"
+        ]
+      ],
+      "teams_affected": [
+        "Legal",
+        "Procurement",
+        "Finance Systems"
+      ],
+      "users_affected": 60,
+      "manual_hours_per_month": 40,
+      "hard_savings_usd": 20000,
+      "sox_relevant": false,
+      "audit_finding": false,
+      "control_gap": null,
+      "deadline": null,
+      "deadline_reason": null,
+      "objectives": [
+        "spend"
+      ],
+      "data_migration": true,
+      "confidence": "low",
+      "depends_on": [
+        "FIN-101"
+      ],
+      "complexity_points": 15.5,
+      "size": "XL",
+      "effort_hours": 1400,
+      "duration_weeks": 24,
+      "track": "go-live",
+      "broad_audience": false,
+      "roles": [
+        "Program manager",
+        "Business systems analyst",
+        "Integration engineer",
+        "CLM tool implementation partner or admin",
+        "Security reviewer",
+        "Data migration owner",
+        "UAT testers from Legal, Procurement, Finance Systems"
+      ],
+      "factors": {
+        "financial_value": {
+          "score": 2,
+          "why": "$56,000/yr: 40 h/month x 12 x $75 + $20,000 hard savings"
+        },
+        "strategic_alignment": {
+          "score": 2,
+          "why": "Supports: Spend visibility and control"
+        },
+        "risk_reduction": {
+          "score": 1,
+          "why": "no control or compliance driver"
+        },
+        "time_criticality": {
+          "score": 1,
+          "why": "no hard deadline"
+        },
+        "reach": {
+          "score": 3,
+          "why": "3 teams, ~60 users"
+        }
+      },
+      "annual_value_usd": 56000,
+      "cost_of_delay": 1.8,
+      "priority": 19.4,
+      "rank": 16,
+      "plan": {
+        "quarter": null,
+        "quarter_index": null,
+        "status": "Backlog",
+        "reason": "no capacity in the planning window",
+        "finish": null,
+        "deadline_risk": false
+      },
+      "overlaps": []
+    }
+  ],
+  "overlaps": [
+    {
+      "a": "FIN-104",
+      "b": "FIN-105",
+      "similarity": 0.52,
+      "shared_systems": [
+        "AP inbox",
+        "NetSuite"
+      ],
+      "shared_words": [
+        "invoice"
+      ]
+    }
+  ],
+  "capacity": [
+    {
+      "quarter": "FY28 Q1",
+      "planned_hours": 1660,
+      "capacity_hours": 1750
+    },
+    {
+      "quarter": "FY28 Q2",
+      "planned_hours": 1720,
+      "capacity_hours": 1750
+    },
+    {
+      "quarter": "FY28 Q3",
+      "planned_hours": 1420,
+      "capacity_hours": 1750
+    },
+    {
+      "quarter": "FY28 Q4",
+      "planned_hours": 1100,
+      "capacity_hours": 1750
+    }
+  ],
+  "capacity_per_quarter": 1750
+}

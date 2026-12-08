@@ -1,0 +1,14 @@
+flowchart LR
+  users(["Compliance, IT, Finance Systems"])
+  Okta["Okta"]
+  Netsuite["NetSuite"]
+  Zip["Zip"]
+  Brex["Brex"]
+  engine{{"Rules + AI engine"}}
+  review(["Reviewer queue"])
+  audit[("Audit log")]
+  users --> Okta
+  Netsuite -- "user and role extracts" --> engine
+  engine --> Okta
+  engine -. "exceptions with reasons" .-> review
+  Okta -.-> audit

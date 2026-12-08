@@ -1,0 +1,13 @@
+flowchart LR
+  users(["Procurement, Accounts Payable, Legal"])
+  Zip["Zip"]
+  Netsuite["NetSuite"]
+  Okta["Okta"]
+  Slack["Slack"]
+  audit[("Audit log")]
+  users --> Zip
+  Zip -- "vendors, POs and approvals" --> Netsuite
+  Zip -- "SSO and user provisioning" --> Okta
+  Zip -- "approval notifications" --> Slack
+  Zip -.-> audit
+  style Zip fill:#dbeafe,stroke:#257de0,stroke-width:2px

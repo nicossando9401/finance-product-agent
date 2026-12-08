@@ -1,0 +1,19 @@
+flowchart TD
+  a(["User access record arrives in NetSuite"])
+  b["AI reads it"]
+  c{"Passes every rule?"}
+  d["Handled automatically"]
+  e["Exception queue: Compliance"]
+  f{"Reviewer decision"}
+  g["Returned with reason"]
+  h[("Audit log")]
+  a --> b
+  b --> c
+  c -- "yes" --> d
+  c -- "no" --> e
+  e --> f
+  f -- "approve" --> d
+  f -- "reject" --> g
+  d --> h
+  g --> h
+  style d fill:#dbeafe,stroke:#257de0,stroke-width:2px
