@@ -1,4 +1,4 @@
-"""Finance PMO dashboard (Streamlit).
+"""Finance product management dashboard (Streamlit).
 
 Run locally:   streamlit run dashboard/app.py
 
@@ -20,21 +20,21 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from pmo_agent import governance  # noqa: E402
-from pmo_agent.brd import brd_markdown  # noqa: E402
-from pmo_agent.diagrams import architecture_graph, process_graph, to_dot, to_mermaid  # noqa: E402
-from pmo_agent.config import OUTPUT, objectives, settings, upcoming_quarters  # noqa: E402
-from pmo_agent.governance import STAGE_QUESTION, STAGES, gate_status, load_approvals  # noqa: E402
-from pmo_agent.intake import enrich  # noqa: E402
-from pmo_agent.main import load_status, run_portfolio  # noqa: E402
-from pmo_agent.scoring import score  # noqa: E402
-from pmo_agent.uat import read_csv  # noqa: E402
+from product_agent import governance  # noqa: E402
+from product_agent.brd import brd_markdown  # noqa: E402
+from product_agent.diagrams import architecture_graph, process_graph, to_dot, to_mermaid  # noqa: E402
+from product_agent.config import OUTPUT, objectives, settings, upcoming_quarters  # noqa: E402
+from product_agent.governance import STAGE_QUESTION, STAGES, gate_status, load_approvals  # noqa: E402
+from product_agent.intake import enrich  # noqa: E402
+from product_agent.main import load_status, run_portfolio  # noqa: E402
+from product_agent.scoring import score  # noqa: E402
+from product_agent.uat import read_csv  # noqa: E402
 
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#9a9a9a"
 INK, MUTED, GRID = "#191919", "#666666", "#ececec"
 STATUS_COLOR = {"Committed": BLUE, "Planned": ORANGE, "Backlog": GRAY, "Merge candidate": "#c9c9c9"}
 
-st.set_page_config(page_title="Finance PMO", page_icon="📋", layout="wide")
+st.set_page_config(page_title="Finance Product Management", page_icon="📋", layout="wide")
 
 
 @st.cache_data
@@ -66,7 +66,7 @@ by_id = {p["id"]: p for p in projects}
 quarters = [q["label"] for q in upcoming_quarters()]
 cap = pf["capacity_per_quarter"]
 
-st.title("Finance PMO: portfolio and delivery")
+st.title("Finance product management: portfolio and delivery")
 st.caption(f"{settings()['company']}. Intake agent scores and plans the pipeline; delivery agent runs each project through "
            f"SOX-ready stage gates. Mode: {pf['mode']}. All data is fictional.")
 tab_pf, tab_in, tab_dl = st.tabs(["Portfolio review", "Intake", "Delivery"])
@@ -122,7 +122,7 @@ with tab_pf:
     decisions.update(dict(zip(edited["ID"], edited["Decision"])))
 
     # recompute load from decisions
-    from pmo_agent.planning import finish_date, hours_by_quarter
+    from product_agent.planning import finish_date, hours_by_quarter
     load = {q: 0.0 for q in quarters}
     issues = []
     for pid, qlabel in decisions.items():

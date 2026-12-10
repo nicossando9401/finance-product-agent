@@ -1,7 +1,7 @@
 project_id,stage,gate,approver_role,approver_name,decision,date,evidence,comment
 FIN-112,Intake,Project kickoff,Project sponsor,M. Chen (Chief Accounting Officer),Approved,2027-02-24,Portfolio review FY28 Q1,Committed for Q1
-FIN-112,Intake,Project kickoff,PMO,N. Sandoval (PMO),Approved,2027-02-24,Portfolio review FY28 Q1,
-FIN-104,Intake,Project kickoff,PMO,N. Sandoval (PMO),Approved,2027-02-20,Portfolio review FY28 Q1,Merged FIN-105 (invoice OCR) into this project
+FIN-112,Intake,Project kickoff,Product Manager,N. Sandoval (Product Manager),Approved,2027-02-24,Portfolio review FY28 Q1,
+FIN-104,Intake,Project kickoff,Product Manager,N. Sandoval (Product Manager),Approved,2027-02-20,Portfolio review FY28 Q1,Merged FIN-105 (invoice OCR) into this project
 FIN-104,Define,BRD sign-off,Business lead,L. Gomez (Manager AP),Approved,2027-02-26,output/projects/FIN-104/BRD.md,
 FIN-104,Define,BRD sign-off,Technical lead,R. Okafor (Finance Systems),Approved,2027-02-26,output/projects/FIN-104/BRD.md,
 FIN-104,Design,Solution design sign-off,Business lead,L. Gomez (Manager AP),Approved,2027-03-03,output/projects/FIN-104/PRD.md,
@@ -9,13 +9,13 @@ FIN-104,Design,Solution design sign-off,Technical lead,R. Okafor (Finance System
 FIN-104,Build,Build complete,Peer reviewer,J. Lee (Finance Systems),Approved,2027-03-11,Peer review of rules and integration,
 FIN-104,Test,UAT sign-off,Testing participants,S. Patel (AP Specialist),Approved,2027-03-12,UAT round 1,One failure logged as DEF-231
 FIN-103,Intake,Project kickoff,Project sponsor,D. Walsh (CFO),Approved,2027-01-28,Portfolio review FY28 Q1,
-FIN-103,Intake,Project kickoff,PMO,N. Sandoval (PMO),Approved,2027-01-28,Portfolio review FY28 Q1,
+FIN-103,Intake,Project kickoff,Product Manager,N. Sandoval (Product Manager),Approved,2027-01-28,Portfolio review FY28 Q1,
 FIN-103,Define,BRD sign-off,Business lead,M. Chen (Chief Accounting Officer),Approved,2027-02-09,output/projects/FIN-103/BRD.md,
 FIN-103,Define,BRD sign-off,Technical lead,R. Okafor (Finance Systems),Approved,2027-02-09,output/projects/FIN-103/BRD.md,
 FIN-103,Design,Solution design sign-off,Business lead,M. Chen (Chief Accounting Officer),Approved,2027-02-17,output/projects/FIN-103/PRD.md,
 FIN-103,Design,Solution design sign-off,Technical lead,R. Okafor (Finance Systems),Approved,2027-02-17,output/projects/FIN-103/PRD.md,
 FIN-102,Intake,Project kickoff,Project sponsor,D. Walsh (CFO),Approved,2027-01-28,Portfolio review FY28 Q1,Deadline: legacy contract ends Jul 31
-FIN-102,Intake,Project kickoff,PMO,N. Sandoval (PMO),Approved,2027-01-28,Portfolio review FY28 Q1,
+FIN-102,Intake,Project kickoff,Product Manager,N. Sandoval (Product Manager),Approved,2027-01-28,Portfolio review FY28 Q1,
 FIN-102,Define,BRD sign-off,Business lead,K. Brooks (Controller),Approved,2027-02-26,output/projects/FIN-102/BRD.md,
 FIN-102,Define,BRD sign-off,Technical lead,R. Okafor (Finance Systems),Approved,2027-02-26,output/projects/FIN-102/BRD.md,
 FIN-102,Design,Solution design sign-off,Business lead,K. Brooks (Controller),Approved,2027-03-12,output/projects/FIN-102/PRD.md,

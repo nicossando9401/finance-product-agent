@@ -1,4 +1,4 @@
-"""Flags requests that overlap, so the PMO can merge them before both get staffed."""
+"""Flags requests that overlap, so the product manager can merge them before both get staffed."""
 import re
 from itertools import combinations
 

@@ -1,11 +1,11 @@
-# Finance PMO Agent
+# Finance Product Manager Agent
 
-Two agents that run a Finance Systems portfolio the way a PMO does, from the first business request to an audited production deployment.
+Two agents that run a Finance Systems portfolio the way a Finance Systems product manager does, from the first business request to an audited production deployment.
 
 1. **Portfolio intake agent.** Reads every request, drafts the BRD and a first architecture diagram, sizes it, scores its impact, spots overlapping requests, and fits the pipeline into team capacity. The output is a ranked top 10 for the quarterly portfolio planning meeting with the Finance leadership team. They make the call on what goes into Q1, Q2, Q3 and Q4.
-2. **Delivery and governance agent.** Turns a committed project into a PRD, epics, user stories with acceptance criteria, a future-state process, a release plan with milestone dates, UAT test cases in the PMO test template, and a change request or go-live readiness pack. Each stage ends in a gate that needs named approvals and evidence, which leaves a SOX-ready audit trail from intake to hypercare.
+2. **Delivery and governance agent.** Turns a committed project into a PRD, epics, user stories with acceptance criteria, a future-state process, a release plan with milestone dates, UAT test cases in the standard test template, and a change request or go-live readiness pack. Each stage ends in a gate that needs named approvals and evidence, which leaves a SOX-ready audit trail from intake to hypercare.
 
-The process is modeled on the [IT EntApps PMO planning process](https://handbook.gitlab.com/handbook/business-technology/enterprise-applications/pmo/#it-entapps-planning-process) and [SDLC approvals](https://handbook.gitlab.com/handbook/business-technology/enterprise-applications/pmo/pmo-governance/#sdlc-approvals) I helped document at GitLab. These agents automate the parts that used to take a PM days per project.
+The process is modeled on the [IT EntApps planning process](https://handbook.gitlab.com/handbook/business-technology/enterprise-applications/pmo/#it-entapps-planning-process) and [SDLC approvals](https://handbook.gitlab.com/handbook/business-technology/enterprise-applications/pmo/pmo-governance/#sdlc-approvals) I helped document at GitLab. These agents automate the parts that used to take a PM days per project.
 
 > All data is fictional: a made-up company, Northwind Cloud, with 16 intake requests modeled on the kinds of projects I've led (an intake-to-procure platform, a corporate card and expense rollout, a Chart of Accounts redesign, payroll integration, RPA and AI automations).
 
@@ -55,7 +55,7 @@ For each committed project the agent writes:
 | --- | --- |
 | PRD with goals, non-goals, controls, release plan and future-state process | `PRD.md` |
 | Epics and user stories with Given/When/Then acceptance criteria (Jira import) | `backlog.csv` |
-| UAT test cases in the PMO test template | `uat_test_cases.csv` |
+| UAT test cases in the standard test template | `uat_test_cases.csv` |
 | Change request (existing systems) or go-live readiness pack (new systems) | `change_request.md` / `go_live_readiness.md` |
 
 **UAT template.** Columns follow the multi-system test template: Test Case ID, Jira Story #, Business Process, Critical Path, Test Scenario, Preconditions, Test Steps, Test Type, Parent/Child UUIDs, then a Tester, Expected Result and Actual Result column for **each system in the project**, then Status, Test Date, Evidence Link and Defect #. A Brex project gets Brex, NetSuite, Workday and Okta columns; an AP automation gets NetSuite. Every critical control also gets a negative test, because a control has to be shown to stop the wrong thing, not just allow the right one.
@@ -81,16 +81,16 @@ The sample shows four committed projects mid-quarter. **FIN-104 (AP auto-approva
 
 ```bash
 pip install pyyaml
-python -m pmo_agent.main            # both agents; writes output/
-python -m pmo_agent.main portfolio  # intake agent only
+python -m product_agent.main            # both agents; writes output/
+python -m product_agent.main portfolio  # intake agent only
 ```
 
-Offline, documents are filled from the intake fields and a template library per project type, the same way a PMO template library works. With an API key, Claude also reads free-text requests into intake records and drafts the problem statements, extra requirements and PRD vision:
+Offline, documents are filled from the intake fields and a template library per project type, the same way a product team's template library works. With an API key, Claude also reads free-text requests into intake records and drafts the problem statements, extra requirements and PRD vision:
 
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=...
-python -m pmo_agent.main
+python -m product_agent.main
 ```
 
 Either way, **scores, sizes, gates and approvals come from the rules in [`config.yaml`](config.yaml)**, never from the model, so every number can be traced.
@@ -136,7 +136,7 @@ data/
   strategy.yaml             Finance objectives and weights
   project_status.yaml       sample mid-quarter delivery status
   approval_log.csv          sample approvals (audit trail)
-pmo_agent/
+product_agent/
   intake.py                 load / read requests, sizing, governance track
   scoring.py                five-factor score and priority
   overlap.py                duplicate and overlap detection
@@ -144,7 +144,7 @@ pmo_agent/
   brd.py                    BRD
   diagrams.py               architecture and process diagrams (Mermaid + Graphviz)
   delivery.py               PRD, backlog, release plan, change / go-live pack
-  uat.py                    UAT test cases in the PMO template
+  uat.py                    UAT test cases in the standard test template
   governance.py             stages, gates, approvals, change tiers, freeze
   main.py                   runs both agents
 dashboard/app.py            Streamlit dashboard

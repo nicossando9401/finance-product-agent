@@ -1,8 +1,8 @@
 """Runs both agents and writes everything to output/.
 
-    python -m pmo_agent.main                # portfolio + delivery packs
-    python -m pmo_agent.main portfolio      # intake agent only
-    python -m pmo_agent.main delivery       # delivery agent only (needs a portfolio run first)
+    python -m product_agent.main                # portfolio + delivery packs
+    python -m product_agent.main portfolio      # intake agent only
+    python -m product_agent.main delivery       # delivery agent only (needs a portfolio run first)
 """
 import csv
 import json

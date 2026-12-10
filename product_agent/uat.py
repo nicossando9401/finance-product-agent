@@ -1,4 +1,4 @@
-"""UAT test cases in the PMO test template, with columns that adapt to each project.
+"""UAT test cases in the standard test template, with columns that adapt to each project.
 
 Base columns follow the template used for multi-system testing (for example
 Salesforce -> LogiSense -> NetSuite). For each system in the project, the sheet

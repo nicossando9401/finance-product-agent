@@ -1,4 +1,4 @@
-# Finance PMO agent: every rule the agents use lives here.
+# Finance Product Manager agent: every rule the agents use lives here.
 # Change a weight, a threshold or a capacity number, rerun, and the portfolio re-ranks.
 
 company: Northwind Cloud (fictional)

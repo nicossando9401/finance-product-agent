@@ -87,7 +87,7 @@ def gate_requirements(p, stage):
     """Approvers and evidence needed to leave `stage`."""
     broad, sox, golive = p["broad_audience"], p["sox_relevant"], p["track"] == "go-live"
     if stage == "Intake":
-        return (["Project sponsor"] if broad else []) + ["PMO"], ["Intake scored and committed in portfolio review"]
+        return (["Project sponsor"] if broad else []) + ["Product Manager"], ["Intake scored and committed in portfolio review"]
     if stage == "Define":
         return ["Business lead", "Technical lead"], ["BRD", "Definition of done"]
     if stage == "Design":

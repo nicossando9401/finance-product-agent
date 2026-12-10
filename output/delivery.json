@@ -55,7 +55,7 @@
         {
           "gate": "Project kickoff",
           "approvers_needed": [
-            "PMO"
+            "Product Manager"
           ],
           "approvers_missing": [],
           "evidence_needed": [
@@ -261,7 +261,7 @@
           "gate": "Project kickoff",
           "approvers_needed": [
             "Project sponsor",
-            "PMO"
+            "Product Manager"
           ],
           "approvers_missing": [],
           "evidence_needed": [
@@ -492,7 +492,7 @@
           "gate": "Project kickoff",
           "approvers_needed": [
             "Project sponsor",
-            "PMO"
+            "Product Manager"
           ],
           "approvers_missing": [],
           "evidence_needed": [
@@ -716,7 +716,7 @@
           "gate": "Project kickoff",
           "approvers_needed": [
             "Project sponsor",
-            "PMO"
+            "Product Manager"
           ],
           "approvers_missing": [],
           "evidence_needed": [

@@ -5,8 +5,8 @@ release plan with milestone dates, and the governance document for its track
 (change request, or go-live readiness for a new system).
 
 Offline, stories come from a library of patterns per project type, filled in
-with the project's systems, teams and integrations, the way a PMO template
-library works. In Claude mode, Claude also drafts the PRD narrative.
+with the project's systems, teams and integrations, the way a product team's
+template library works. In Claude mode, Claude also drafts the PRD narrative.
 """
 from datetime import timedelta
 

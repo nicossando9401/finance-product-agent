@@ -8,7 +8,7 @@ from .config import DATA, settings
 
 TYPES = ["implementation", "integration", "automation", "enhancement", "reporting"]
 
-EXTRACT_PROMPT = f"""You are the intake analyst on a Finance Systems PMO. Read the business request
+EXTRACT_PROMPT = f"""You are the intake analyst on a Finance Systems product team. Read the business request
 and return these fields: title (short), type (one of {TYPES}), new_system (name or null),
 systems (list), integrations (list of [from, to, what flows]), teams_affected (list),
 users_affected (int), manual_hours_per_month (number), hard_savings_usd (number),

@@ -3,14 +3,14 @@ from datetime import date
 
 import pytest
 
-from pmo_agent import governance as gov
-from pmo_agent.config import fiscal_quarter, upcoming_quarters
-from pmo_agent.delivery import build_backlog, release_plan
-from pmo_agent.intake import enrich, load_requests
-from pmo_agent.main import run_portfolio
-from pmo_agent.overlap import find_overlaps
-from pmo_agent.scoring import score
-from pmo_agent.uat import build_cases, columns
+from product_agent import governance as gov
+from product_agent.config import fiscal_quarter, upcoming_quarters
+from product_agent.delivery import build_backlog, release_plan
+from product_agent.intake import enrich, load_requests
+from product_agent.main import run_portfolio
+from product_agent.overlap import find_overlaps
+from product_agent.scoring import score
+from product_agent.uat import build_cases, columns
 
 
 @pytest.fixture(scope="module")
